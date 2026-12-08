@@ -1,10 +1,10 @@
 # formula-lang
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Spreadsheet formula language: tokenizer, Pratt parser, AST, evaluator core. Excel-compatible function semantics.. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [formula-lang](https://docs.rs/formula-lang): v?, 
+- [formula-lang](https://docs.rs/formula-lang): v0.1.3, Spreadsheet formula language: tokenizer, Pratt parser, AST, evaluator core. Excel-compatible function semantics.
 
 ## Docs
 
