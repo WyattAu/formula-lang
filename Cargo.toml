@@ -15,15 +15,17 @@ categories = ["parser-implementations", "no-std"]
 exclude = [".github/", "fuzz/", "supply-chain/"]
 
 # Layer model: docs/layers.md in WyattAu/engineering-standards.
-# L0 — leaf: zero estate-internal dependencies, minimal curated externals.
+# L1: the date core is the estate's L0 civil-date crate (was a hand-rolled copy).
 [package.metadata.layers]
-tier = "L0"
+tier = "L1"
 
 # Zero runtime estate dependencies. thiserror 2.x is no_std by default.
 # Everything else — the Pratt parser, Excel coercion rules, the 64-function
 # dispatch table, General-format number rendering — is hand-rolled over
 # `core` + `alloc`.
 [dependencies]
+# The estate's one Hinnant civil-date conversion core (src/date.rs wraps it).
+civil-date = "0.1.0"
 thiserror = { version = "2", default-features = false }
 # Transcendentals and float rounding in `no_std`: core's `f64` methods for
 # these are std-only. libm keeps the crate core-only and — a side benefit —

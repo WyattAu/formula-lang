@@ -166,6 +166,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "civil-date"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "427e808f181aa0fdf454a474bf05140a64aed05aab4fd19b0290a101fe82892a"
+
+[[package]]
 name = "clap"
 version = "4.6.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -315,6 +321,7 @@ checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 name = "formula-lang"
 version = "0.1.3"
 dependencies = [
+ "civil-date",
  "criterion",
  "libm",
  "proptest",
