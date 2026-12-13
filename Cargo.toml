@@ -25,7 +25,7 @@ tier = "L1"
 # `core` + `alloc`.
 [dependencies]
 # The estate's one Hinnant civil-date conversion core (src/date.rs wraps it).
-civil-date = "0.1.0"
+civil-date = "0.2.0"
 thiserror = { version = "2", default-features = false }
 # Transcendentals and float rounding in `no_std`: core's `f64` methods for
 # these are std-only. libm keeps the crate core-only and — a side benefit —
