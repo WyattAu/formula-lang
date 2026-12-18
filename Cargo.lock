@@ -167,9 +167,9 @@ dependencies = [
 
 [[package]]
 name = "civil-date"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "427e808f181aa0fdf454a474bf05140a64aed05aab4fd19b0290a101fe82892a"
+checksum = "24cdd6d67232debcaa39156f055c842a414bd745744a0da4e4cf7ae13f057028"
 
 [[package]]
 name = "clap"
