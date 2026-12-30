@@ -113,10 +113,14 @@ pub fn is_volatile(expr: &Expr) -> bool {
 #[cfg(feature = "std")]
 fn system_now_serial() -> f64 {
     use ::std::time::{SystemTime, UNIX_EPOCH};
+    use units::time;
     let Ok(d) = SystemTime::now().duration_since(UNIX_EPOCH) else {
         return 0.0;
     };
-    let days = d.as_secs_f64() / 86_400.0;
+    // SECS_PER_DAY is u64; serial math is f64. 86_400 is exactly
+    // representable in f64, so the widening cast loses nothing.
+    #[allow(clippy::cast_precision_loss)]
+    let days = d.as_secs_f64() / time::SECS_PER_DAY as f64;
     crate::date::UNIX_EPOCH_SERIAL as f64 + days
 }
 

@@ -12,6 +12,7 @@
 
 use crate::error::ExcelError;
 use alloc::string::String;
+use units::time;
 
 /// Excel serial of the Unix epoch: 1970-01-01 = 25569.
 pub const UNIX_EPOCH_SERIAL: i64 = 25_569;
@@ -90,8 +91,16 @@ pub fn fraction_to_hms(frac: f64) -> (u32, u32, u32) {
     } else {
         0.0
     };
-    let secs = libm::round(f * 86_400.0) as i64;
-    let secs = if secs >= 86_400 { 0 } else { secs };
+    // SECS_PER_DAY is u64; this domain is f64/i64 (Excel serials). The
+    // day constant is exactly representable in f64 and cannot wrap i64.
+    #[allow(clippy::cast_precision_loss)]
+    let secs = libm::round(f * time::SECS_PER_DAY as f64) as i64;
+    #[allow(clippy::cast_possible_wrap)]
+    let secs = if secs >= time::SECS_PER_DAY as i64 {
+        0
+    } else {
+        secs
+    };
     (
         (secs / 3600) as u32,
         ((secs % 3600) / 60) as u32,

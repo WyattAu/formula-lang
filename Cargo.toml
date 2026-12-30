@@ -19,10 +19,10 @@ exclude = [".github/", "fuzz/", "supply-chain/"]
 [package.metadata.layers]
 tier = "L1"
 
-# Zero runtime estate dependencies. thiserror 2.x is no_std by default.
-# Everything else — the Pratt parser, Excel coercion rules, the 64-function
-# dispatch table, General-format number rendering — is hand-rolled over
-# `core` + `alloc`.
+# Two small no_std estate dependencies: civil-date (calendar core) and
+# units-kit (unit-scale constants). Everything else — the Pratt parser,
+# Excel coercion rules, the 64-function dispatch table, General-format
+# number rendering — is hand-rolled over `core` + `alloc`.
 [dependencies]
 # The estate's one Hinnant civil-date conversion core (src/date.rs wraps it).
 civil-date = "0.1.0"
@@ -31,6 +31,9 @@ thiserror = { version = "2", default-features = false }
 # these are std-only. libm keeps the crate core-only and — a side benefit —
 # makes every numeric result bit-identical across feature states.
 libm = { version = "0.2", default-features = false }
+# Unit-scale constants (no_std, zero deps) — the 2026-12 adoption sweep
+# retired hand-rolled 86_400 literals in the date/eval cores.
+units-kit = "0.2"
 
 [features]
 default = ["std"]
